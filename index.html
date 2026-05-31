@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#fdf6ee">
+  <title>The Crochet Heavenn | Premium Bespoke Art · Nashik</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cream:#fdf6ee; --warm:#f5e6d0; --border:#e8d0b0;
+      --gold:#b8860b;  --gold2:#d4a017; --rose:#c97b84;
+      --text:#2a1a0e;  --muted:#8a6a50; --white:#ffffff;
+    }
+    *{box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    .serif{font-family:'Cormorant Garamond',serif;}
+    .gold-gradient{background:linear-gradient(135deg,var(--gold),var(--gold2),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+    /* Nav */
+    .nav-wrap{background:rgba(253,246,238,0.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+
+    /* Orbs */
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:floatOrb 9s ease-in-out infinite;}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-18px) scale(1.04);}}
+
+    /* Cards */
+    .card{background:var(--white);border:1px solid var(--border);border-radius:20px;box-shadow:0 4px 20px rgba(184,134,11,.07),0 1px 4px rgba(0,0,0,.05);transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s ease,border-color .35s ease;}
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(184,134,11,.14);border-color:var(--gold);}
+
+    /* Gallery */
+    .media-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:var(--warm);position:relative;}
+    .media-frame img,.media-frame video{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.25,1,.5,1),filter .3s;display:block;}
+    .gallery-item:hover .media-frame img,.gallery-item:hover .media-frame video{transform:scale(1.06);filter:brightness(1.06);}
+    .media-overlay{position:absolute;inset:0;background:rgba(42,26,14,.25);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;border-radius:14px;}
+    .gallery-item:hover .media-overlay{opacity:1;}
+    .expand-btn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;transform:scale(0.6);transition:transform .3s cubic-bezier(.175,.885,.32,1.275);}
+    .gallery-item:hover .expand-btn{transform:scale(1);}
+    .video-badge{position:absolute;top:10px;left:10px;background:rgba(184,134,11,.9);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;z-index:2;}
+
+    /* Review cards */
+    .review-card{background:var(--white);border:1px solid #ead8c0;border-radius:20px;box-shadow:0 4px 18px rgba(184,134,11,.07);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+    .review-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(184,134,11,.13);border-color:var(--gold);}
+
+    /* Swipe */
+    .swipe-track{display:flex;gap:18px;overflow-x:auto;padding:20px 20px 30px;scroll-snap-type:x mandatory;scrollbar-width:none;}
+    .swipe-track::-webkit-scrollbar{display:none;}
+    .swipe-item{scroll-snap-align:center;flex:0 0 82%;max-width:320px;}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;z-index:200;background:rgba(253,246,238,.96);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s ease;}
+    .lightbox.open{opacity:1;pointer-events:auto;}
+    .lightbox-inner{max-width:680px;width:100%;position:relative;}
+    .lightbox-media{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.15);transform:scale(.88);transition:transform .45s cubic-bezier(.175,.885,.32,1.275);}
+    .lightbox.open .lightbox-media{transform:scale(1);}
+    .lb-close{position:absolute;top:-18px;right:-18px;width:44px;height:44px;border-radius:50%;background:var(--white);border:1px solid var(--border);color:var(--gold);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:background .2s,color .2s;}
+    .lb-close:hover{background:var(--gold);color:#fff;}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+    .reveal.on{opacity:1;transform:translateY(0);}
+
+    /* Buttons */
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:50px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(184,134,11,.3);}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(184,134,11,.4);}
+    .btn-gold:active{transform:scale(.96);}
+    .btn-outline{background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:50px;transition:background .2s,color .2s;}
+    .btn-outline:hover{background:var(--gold);color:#fff;}
+
+    /* Sticky */
+    .sticky-bar{background:rgba(253,246,238,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);box-shadow:0 -6px 24px rgba(184,134,11,.08);}
+
+    /* Tag */
+    .tag-pill{background:#fff8f0;border:1px solid var(--border);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;}
+
+    /* Misc */
+    .pillar-strip{background:linear-gradient(to right,#fff8f0,#fdf3e7,#fff8f0);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .footer-bg{background:#f0e4d0;border-top:1px solid var(--border);}
+    .hidden-force{display:none!important;}
+
+    @keyframes glow{0%{box-shadow:0 0 8px rgba(184,134,11,.2);}100%{box-shadow:0 0 22px rgba(184,134,11,.55);}}
+    .logo-box{animation:glow 2.8s infinite alternate;}
+
+    /* grid responsive */
+    #gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px;}
+    @media(min-width:640px){#gallery-grid{grid-template-columns:repeat(3,1fr);}}
+    @media(min-width:1024px){#gallery-grid{grid-template-columns:repeat(4,1fr);}}
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLB(event)">
+  <div class="lightbox-inner">
+    <button class="lb-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <img  id="lb-img"   src="" alt="" class="lightbox-media" style="display:none;">
+    <video id="lb-video" class="lightbox-media" controls style="display:none;"></video>
+    <div style="text-align:center;margin-top:14px;">
+      <span style="background:var(--white);border:1px solid var(--border);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 20px;border-radius:50px;">Exclusive Craft &middot; The Crochet Heavenn</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-wrap" style="position:fixed;top:0;width:100%;z-index:50;">
+  <div style="max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="logo-box" style="width:46px;height:46px;border-radius:12px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;background:var(--warm);">
+        <span class="serif" style="color:var(--gold);font-weight:700;font-size:17px;">CH</span>
+      </div>
+      <div>
+        <div class="serif gold-gradient" style="font-size:13px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;line-height:1;">The Crochet</div>
+        <div class="serif" style="font-size:10px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-top:3px;">Heavenn</div>
+      </div>
+    </div>
+    <a href="https://www.instagram.com/the_crochet_heavenn" target="_blank" rel="noopener"
+       style="font-size:24px;color:var(--rose);transition:color .2s;"
+       onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--rose)'">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 24px 80px;overflow:hidden;">
+  <div class="orb" style="width:420px;height:420px;background:rgba(201,123,132,.12);top:5%;left:-10%;"></div>
+  <div class="orb" style="width:360px;height:360px;background:rgba(184,134,11,.09);bottom:5%;right:-8%;animation-delay:3s;"></div>
+
+  <div class="reveal tag-pill" style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;margin-bottom:28px;">
+    <i class="fa-solid fa-location-dot"></i> Handcrafted in Nashik
+  </div>
+
+  <h1 class="serif reveal" style="font-size:clamp(2.8rem,9vw,5.5rem);font-weight:700;line-height:1.1;margin-bottom:22px;color:var(--text);transition-delay:.1s;">
+    Where Yarn Meets<br>
+    <span class="gold-gradient" style="font-style:italic;">Imagination.</span>
+  </h1>
+
+  <p class="reveal" style="color:var(--muted);font-size:clamp(.9rem,2.5vw,1.1rem);font-weight:300;max-width:480px;margin:0 auto 40px;line-height:1.75;transition-delay:.2s;">
+    Elevating crochet into premium bespoke art. Intricate amigurumi, customized typography, and eternal floral designs — handcrafted with love.
+  </p>
+
+  <div class="reveal" style="transition-delay:.3s;">
+    <a href="https://wa.me/919356015263?text=Hi%20@the_crochet_heavenn!%20I'm%20ready%20to%20discuss%20a%20masterpiece."
+       target="_blank" rel="noopener" class="btn-gold"
+       style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;font-size:13px;text-decoration:none;">
+      <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i> Commission Artwork
+    </a>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillar-strip" style="padding:28px 16px;">
+  <div class="reveal" style="max-width:700px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div style="text-align:center;flex:1;">
+      <div style="width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+        <i class="fa-solid fa-gem" style="color:var(--gold);font-size:16px;"></i>
+      </div>
+      <p style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);line-height:1.5;">Bespoke<br>Design</p>
+    </div>
+    <div style="width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--border),transparent);"></div>
+    <div style="text-align:center;flex:1;">
+      <div style="width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+        <i class="fa-solid fa-clock" style="color:var(--gold);font-size:16px;"></i>
+      </div>
+      <p style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);line-height:1.5;">48-Hour<br>Crafting</p>
+    </div>
+    <div style="width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--border),transparent);"></div>
+    <div style="text-align:center;flex:1;">
+      <div style="width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+        <i class="fa-solid fa-truck-fast" style="color:var(--gold);font-size:16px;"></i>
+      </div>
+      <p style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);line-height:1.5;">Nationwide<br>Shipping</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section style="padding:80px 0;background:var(--cream);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;padding:0 20px;margin-bottom:8px;">
+      <span style="color:var(--rose);letter-spacing:.3em;text-transform:uppercase;font-size:10px;font-weight:700;display:block;margin-bottom:10px;">Social Proof</span>
+      <h2 class="serif" style="font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);font-weight:700;">Client Experiences</h2>
+    </div>
+    <div class="swipe-track">
+
+      <div class="swipe-item">
+        <div class="review-card" style="padding:32px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <i class="fa-solid fa-quote-left" style="font-size:36px;color:rgba(184,134,11,.15);margin-bottom:16px;"></i>
+          <div>
+            <div style="display:flex;gap:4px;margin-bottom:16px;"><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i></div>
+            <p style="color:var(--text);font-size:1rem;font-weight:300;line-height:1.7;">"When flowers say 'forever'... and actually mean it!"</p>
+          </div>
+          <div style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;" class="serif">M</div>
+            <div><p style="color:var(--text);font-size:13px;font-weight:600;">@maimoona_06_</p><p style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">Verified Collector</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swipe-item">
+        <div class="review-card" style="padding:32px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <i class="fa-solid fa-quote-left" style="font-size:36px;color:rgba(184,134,11,.15);margin-bottom:16px;"></i>
+          <div>
+            <div style="display:flex;gap:4px;margin-bottom:16px;"><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i></div>
+            <p style="color:var(--text);font-size:1rem;font-weight:300;line-height:1.7;">"Took hours, but the bouquets won't wilt but will woww 💕🤌"</p>
+          </div>
+          <div style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;" class="serif">L</div>
+            <div><p style="color:var(--text);font-size:13px;font-weight:600;">@lulua_dakorwala</p><p style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">Verified Collector</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swipe-item">
+        <div class="review-card" style="padding:32px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <i class="fa-solid fa-quote-left" style="font-size:36px;color:rgba(184,134,11,.15);margin-bottom:16px;"></i>
+          <div>
+            <div style="display:flex;gap:4px;margin-bottom:16px;"><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i></div>
+            <p style="color:var(--text);font-size:1rem;font-weight:300;line-height:1.7;">"Fasna allowed, bouquet itna cute jo hai 🎀. Absolutely stunning art."</p>
+          </div>
+          <div style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rose);display:flex;align-items:center;justify-content:center;color:var(--rose);"><i class="fa-brands fa-instagram" style="font-size:18px;"></i></div>
+            <div><p style="color:var(--text);font-size:13px;font-weight:600;">Instagram DM</p><p style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">Direct Feedback</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swipe-item">
+        <div class="review-card" style="padding:32px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <i class="fa-solid fa-quote-left" style="font-size:36px;color:rgba(184,134,11,.15);margin-bottom:16px;"></i>
+          <div>
+            <div style="display:flex;gap:4px;margin-bottom:16px;"><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i></div>
+            <p style="color:var(--text);font-size:1rem;font-weight:300;line-height:1.7;">"The bouquets were just amazing; the finishing was woww 🥰 turned out exactly as I was expecting ❤️"</p>
+          </div>
+          <div style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#e8a0aa);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;" class="serif">S</div>
+            <div><p style="color:var(--text);font-size:13px;font-weight:600;">@sia_sarda10</p><p style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">Verified Collector</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swipe-item">
+        <div class="review-card" style="padding:32px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <i class="fa-solid fa-quote-left" style="font-size:36px;color:rgba(184,134,11,.15);margin-bottom:16px;"></i>
+          <div>
+            <div style="display:flex;gap:4px;margin-bottom:16px;"><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i><i class="fa-solid fa-star" style="color:var(--gold);font-size:13px;"></i></div>
+            <p style="color:var(--text);font-size:1rem;font-weight:300;line-height:1.7;">"The bouquet was so beautiful 💐 It turned more prettier than I expected and my friend also loved it 💜"</p>
+          </div>
+          <div style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;" class="serif">X</div>
+            <div><p style="color:var(--text);font-size:13px;font-weight:600;">@xo_inss_</p><p style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">Verified Collector</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:80px 0;background:#f9f2e8;border-top:1px solid var(--border);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px;margin-bottom:40px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <span style="color:var(--rose);font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:8px;">Portfolio</span>
+        <h2 class="serif" style="font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text);font-weight:700;">The Collection</h2>
+        <p style="color:var(--muted);font-size:13px;margin-top:6px;font-weight:300;">Tap any piece to expand &middot; Swipe to explore</p>
+      </div>
+    </div>
+
+    <div id="gallery-grid" class="reveal"></div>
+
+    <div id="load-more-wrap" style="text-align:center;margin-top:48px;padding:0 20px;" class="reveal">
+      <button id="load-more-btn" class="btn-gold"
+              style="display:inline-flex;align-items:center;gap:10px;padding:15px 36px;font-size:12px;border:none;cursor:pointer;">
+        <i class="fa-solid fa-plus"></i> <span>Reveal More</span>
+      </button>
+    </div>
+
+    <div id="insta-cta" class="hidden-force" style="text-align:center;margin-top:48px;padding:0 20px;">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.7;">You've seen everything here.<br>View our complete live collection on Instagram ✨</p>
+      <a href="https://www.instagram.com/the_crochet_heavenn" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:10px;padding:15px 36px;font-size:12px;text-decoration:none;background:linear-gradient(135deg,#f09433,#e6683c,#bc1888);color:#fff;border-radius:50px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 22px rgba(188,24,136,.28);">
+        <i class="fa-brands fa-instagram" style="font-size:17px;"></i> View Full Collection on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section style="padding:80px 20px;background:var(--cream);border-top:1px solid var(--border);">
+  <div style="max-width:860px;margin:0 auto;" class="reveal">
+    <div class="card" style="padding:48px;display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;">
+      <div style="width:180px;height:180px;background:var(--warm);padding:12px;border-radius:24px;border:1px solid var(--border);transform:rotate(-3deg);transition:transform .5s ease;"
+           onmouseover="this.style.transform='rotate(0deg)'" onmouseout="this.style.transform='rotate(-3deg)'">
+        <img src="Screenshot_20260530_001014.jpg" alt="Instagram QR Code"
+             style="width:100%;height:100%;object-fit:cover;border-radius:16px;"
+             onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://instagram.com/the_crochet_heavenn&color=2a1a0e&bgcolor=fdf6ee';">
+      </div>
+      <div>
+        <h3 class="serif" style="font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text);font-weight:700;margin-bottom:14px;">Connect Directly</h3>
+        <p style="color:var(--muted);font-size:14px;line-height:1.75;max-width:440px;margin:0 auto 28px;font-weight:300;">Scan to join our Instagram collective. See raw behind-the-scenes crafting, exclusive product drops, and DM us directly to secure your spot for custom commissions.</p>
+        <a href="https://www.instagram.com/the_crochet_heavenn" target="_blank" rel="noopener"
+           class="btn-outline" style="display:inline-flex;align-items:center;gap:10px;padding:13px 32px;font-size:12px;text-decoration:none;">
+          <i class="fa-brands fa-instagram" style="font-size:16px;"></i> Follow The Journey
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-bg" style="padding:64px 20px 120px;text-align:center;">
+  <div class="reveal" style="max-width:400px;margin:0 auto;">
+    <div style="width:58px;height:58px;border-radius:16px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;background:var(--white);transform:rotate(45deg);">
+      <span class="serif" style="color:var(--gold);font-weight:700;font-size:18px;transform:rotate(-45deg);display:block;">CH</span>
+    </div>
+    <h2 class="serif" style="font-size:1.4rem;color:var(--text);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;">The Crochet Heavenn</h2>
+    <p style="color:var(--muted);font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:32px;">Premium Design Studio &middot; Nashik</p>
+    <p style="color:var(--muted);opacity:.5;font-size:9px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;">© 2026 The Crochet Heavenn. Built to last.</p>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" style="position:fixed;bottom:0;left:0;right:0;z-index:40;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));">
+  <div style="max-width:700px;margin:0 auto;display:flex;gap:10px;align-items:center;">
+    <a href="https://wa.me/919356015263?text=Hi%20@the_crochet_heavenn!%20I%20would%20love%20to%20commission%20a%20piece."
+       target="_blank" rel="noopener"
+       style="flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(to right,#25D366,#128C7E);color:#fff;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em;padding:15px 10px;border-radius:16px;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.28);">
+      <i class="fa-brands fa-whatsapp" style="font-size:22px;"></i> Secure Your Order
+    </a>
+    <a href="https://www.instagram.com/the_crochet_heavenn" target="_blank" rel="noopener"
+       style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--white);border:1.5px solid var(--rose);color:var(--rose);border-radius:16px;font-size:22px;text-decoration:none;flex-shrink:0;transition:background .2s,color .2s;"
+       onmouseover="this.style.background='var(--rose)';this.style.color='#fff'"
+       onmouseout="this.style.background='var(--white)';this.style.color='var(--rose)'">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);} });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // All 20 media items (18 images + 2 videos)
+  const allMedia=[
+    {type:'video',src:'gemini_generated_video_026de04d.mp4',label:'Behind the Scenes'},
+    {type:'video',src:'gemini_generated_video_b9a0cafb.mp4',label:'Craft in Motion'},
+    {type:'image',src:'Screenshot_2026_0601_020205.jpg'},
+    {type:'image',src:'IMG-20260530-WA0005.jpg'},
+    {type:'image',src:'Screenshot_20260530_003008.jpg'},
+    {type:'image',src:'Screenshot_2026_0601_012406.jpg'},
+    {type:'image',src:'Screenshot_2026_0601_020356.jpg'},
+    {type:'image',src:'Screenshot_20260601_012542.jpg'},
+    {type:'image',src:'Screenshot_20260530_002948.jpg'},
+    {type:'image',src:'Screenshot_20260530_002952.jpg'},
+    {type:'image',src:'Screenshot_20260530_002958.jpg'},
+    {type:'image',src:'Screenshot_20260530_002956.jpg'},
+    {type:'image',src:'Screenshot_20260530_003024.jpg'},
+    {type:'image',src:'Screenshot_20260530_003018.jpg'},
+    {type:'image',src:'Screenshot_20260530_003115.jpg'},
+    {type:'image',src:'Screenshot_20260530_003015.jpg'},
+    {type:'image',src:'Screenshot_20260530_003112.jpg'},
+    {type:'image',src:'Screenshot_20260530_003056.jpg'},
+    {type:'image',src:'Screenshot_20260530_003039.jpg'},
+    {type:'image',src:'Screenshot_20260530_003050.jpg'},
+  ];
+
+  const grid=document.getElementById('gallery-grid');
+  const loadBtn=document.getElementById('load-more-btn');
+  const loadWrap=document.getElementById('load-more-wrap');
+  const instaCta=document.getElementById('insta-cta');
+  const BATCH=8;
+  let shown=0;
+
+  function makeItem(m){
+    const item=document.createElement('div');
+    item.className='gallery-item card';
+    item.style.cssText='cursor:pointer;padding:8px;';
+
+    if(m.type==='video'){
+      item.innerHTML=`
+        <div class="media-frame">
+          <video src="${m.src}" muted loop playsinline preload="metadata"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:14px;"
+                 onerror="this.closest('.gallery-item').remove()"></video>
+          <span class="video-badge"><i class="fa-solid fa-play" style="margin-right:4px;font-size:9px;"></i>${m.label||'Video'}</span>
+          <div class="media-overlay"><div class="expand-btn"><i class="fa-solid fa-play"></i></div></div>
+        </div>`;
+      const vid=item.querySelector('video');
+      item.addEventListener('mouseenter',()=>vid.play().catch(()=>{}));
+      item.addEventListener('mouseleave',()=>{vid.pause();vid.currentTime=0;});
+      item.addEventListener('click',()=>openLightboxVideo(m.src));
+    } else {
+      item.innerHTML=`
+        <div class="media-frame">
+          <img src="${m.src}" alt="Bespoke Crochet Art" loading="lazy" decoding="async"
+               onerror="this.closest('.gallery-item').remove()">
+          <div class="media-overlay"><div class="expand-btn"><i class="fa-solid fa-expand"></i></div></div>
+        </div>`;
+      item.addEventListener('click',()=>openLightboxImage(m.src));
+    }
+    return item;
+  }
+
+  function renderBatch(){
+    if(shown>=allMedia.length)return;
+    const end=Math.min(shown+BATCH,allMedia.length);
+    const frag=document.createDocumentFragment();
+    for(let i=shown;i<end;i++) frag.appendChild(makeItem(allMedia[i]));
+    grid.appendChild(frag);
+    shown=end;
+    if(shown>=allMedia.length){
+      loadWrap.classList.add('hidden-force');
+      instaCta.classList.remove('hidden-force');
+    }
+  }
+
+  renderBatch();
+  loadBtn.addEventListener('click',renderBatch);
+
+  // Lightbox
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lb-img');
+  const lbVid=document.getElementById('lb-video');
+
+  window.openLightboxImage=function(src){
+    lbImg.src=src; lbImg.style.display='block';
+    lbVid.style.display='none'; lbVid.pause();
+    lb.classList.add('open'); document.body.style.overflow='hidden';
+  };
+  window.openLightboxVideo=function(src){
+    lbVid.src=src; lbVid.style.display='block';
+    lbImg.style.display='none';
+    lb.classList.add('open'); document.body.style.overflow='hidden';
+    lbVid.play().catch(()=>{});
+  };
+  window.closeLightbox=function(){
+    lb.classList.remove('open'); document.body.style.overflow='auto';
+    lbVid.pause(); lbVid.src=''; lbImg.src='';
+  };
+  window.closeLB=function(e){ if(e.target===lb) closeLightbox(); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
+})();
+</script>
+</body>
+</html>
